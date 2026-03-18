@@ -11,6 +11,7 @@ package com.endes.entidad;
  * @version 1.0
  * @since 2024-03-19
  */
+
 public class Comercial extends Empleado {
     /** Monto total de ventas realizadas por el comercial. */
     private double ventas;
@@ -25,6 +26,7 @@ public class Comercial extends Empleado {
      * @param ventas     Monto total de ventas realizadas (debe ser mayor o igual a 0).
      * @throws IllegalArgumentException Si las ventas son negativas.
      */
+    
     public Comercial(String dni, String nombre, String apellidos, Double sueldoBase, double ventas) {
         super(dni, nombre, apellidos, sueldoBase);
         if (ventas < 0) {
@@ -52,6 +54,7 @@ public class Comercial extends Empleado {
      * @param ventas Nuevo monto de ventas (debe ser mayor o igual a 0).
      * @throws IllegalArgumentException Si las ventas son negativas.
      */
+    
     public void setVentas(double ventas) {
         if (ventas < 0) {
             throw new IllegalArgumentException("Las ventas no pueden ser negativas");
@@ -67,6 +70,7 @@ public class Comercial extends Empleado {
      *
      * @return El monto extra calculado sobre las ventas.
      */
+    
     @Override
     protected Double calcularExtra() {
         return 0.10 * ventas;
@@ -80,6 +84,7 @@ public class Comercial extends Empleado {
      *
      * @return El sueldo total incluyendo el bono por ventas.
      */
+    
     @Override
     public Double getSueldo() {
         return super.getSueldoBase() + calcularExtra();

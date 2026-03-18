@@ -6,9 +6,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 /**
  * Pruebas unitarias para la clase Plantilla.
  */
+
 class PlantillaTest {
     private Plantilla plantilla;
 
