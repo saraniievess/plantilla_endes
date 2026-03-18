@@ -39,4 +39,32 @@ class PlantillaTest {
         // Verificar el mensaje de la excepción
         assertEquals("El empleado con DNI 11111111H ya está contratado", ex.getMessage());
     }
+    
+    // Test para comprobar que funciona el método contratarEmpleado con empleados válidos
+    @Test
+    void testContratarEmpleado() {
+		Empleado tecnico1 = new Tecnico("11111111H", "Alejandro", "Fernández", 1000.0, 1);
+		Empleado comercial1 = new Comercial("22222222J", "Jerónima", "Jiménez", 800.0, 2000.0);
+
+		assertDoesNotThrow(() -> plantilla.contratarEmpleado(tecnico1));
+		assertDoesNotThrow(() -> plantilla.contratarEmpleado(comercial1));
+	}
+    
+    // Test para comprobar que el método getEmpleadosPorNombre devuelve los empleados correctos
+    @Test
+    void testGetEmpleadosPorNombre() {
+    	Empleado tecnico1 = new Tecnico("11111111H", "Alejandro", "Fernández", 1000.0, 1);
+    	Empleado comercial1 = new Comercial("22222222J", "Ana", "Fernández", 800.0, 2000.0);
+    	
+    	plantilla.contratarEmpleado(tecnico1);
+    	plantilla.contratarEmpleado(comercial1);
+    	
+    	// Buscar por nombre "Alejandro"
+    	var resultado1 = plantilla.getEmpleadosPorNombre("Alejandro");
+    	assertEquals(1, resultado1.size());
+    	
+    	// Buscar por apellido "Fernández"
+    	var resultado2 = plantilla.getEmpleadosPorNombre("Fernández");
+    	assertEquals(2, resultado2.size());
+    }
 }
