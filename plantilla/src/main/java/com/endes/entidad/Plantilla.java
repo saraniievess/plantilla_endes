@@ -13,6 +13,7 @@ public class Plantilla {
      * Constructor de la clase Plantilla.
      * Inicializa la lista de empleados.
      */
+    
     public Plantilla() {
         empleados = new ArrayList<>();
     }
@@ -22,11 +23,18 @@ public class Plantilla {
      *
      * @param empleado El empleado a contratar.
      * @throws IllegalArgumentException Si el empleado es nulo.
+     * @throws IllegalArgumentException Si ya existe un empleado con el mismo DNI.
      */
+    
     public void contratarEmpleado(Empleado empleado) {
         if (empleado == null) {
             throw new IllegalArgumentException("No se puede contratar un empleado nulo");
         }
+        for (Empleado e : empleados) {
+			if (e.getDni().equals(empleado.getDni())) {
+				throw new IllegalArgumentException("El empleado con DNI " + empleado.getDni() + " ya está contratado");
+			}
+		}
         empleados.add(empleado);
     }
 
@@ -37,6 +45,7 @@ public class Plantilla {
      * @return Lista de empleados que coincidan con el filtro.
      * @throws RuntimeException Si no se encuentra ningún empleado.
      */
+    
     public List<Empleado> getEmpleadosPorNombre(String filtroNombre) {
         return empleados.stream()
                 .filter(e -> e.getNombre().contains(filtroNombre) || e.getApellidos().contains(filtroNombre))
